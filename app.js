@@ -1,16 +1,17 @@
 import {World,entranceArt} from './w.js';
+import {Register} from './rsvp.js';
 import {Soundtrack} from './a.js';
 import {mountClock} from './t.js';
 
 const $=id=>document.getElementById(id);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const world=new World(),sound=new Soundtrack();
+const world=new World(),sound=new Soundtrack(),register=new Register(saved);
 const timeZone='Asia/Baghdad';
 const soundKey='espresso-film-night-sound';
 let muted=false,playing=false,scene,timer,cleanup,details;
 let record=JSON.parse($('event-data').textContent);
 try{muted=localStorage.getItem(soundKey)==='false'}catch{}
-const scenes=['gate','envelope','letter','details','clock','ending'];
+const scenes=['gate','envelope','letter','details','clock','rsvp','ticket','ending'];
 const panel=key=>$(key==='clock'?'timepiece':key);
 function renderData(){
   const {film,date,venue,startsAt,mapUrl}=record;
@@ -77,11 +78,18 @@ document.addEventListener('keydown',e=>{
     else if(document.body.classList.contains('moving'))go(scene==='gate'?'envelope':'letter');
   }
 });
+function refreshNav(){
+  document.querySelector('#chapters [data-go=ticket]').hidden=!register.admitted;
+  $('myreply').textContent=register.admitted?'تذكرتي':register.saved?'تعديل الرد':'تأكيد الحضور';
+  $('myreply').dataset.go=register.admitted?'ticket':'rsvp';
+  $('farewell').textContent=register.saved?.decision==='no'?'نتمنى نشوفك المرة الجاية.':'نلتقي بـ'+details.venue;
+}
 function go(key,historyMode='push'){
-  if(openService(key,historyMode!=='push'))return;
   if(!scenes.includes(key))key='gate';
+  if(key==='ticket'&&!register.admitted)key='rsvp';
   const prior=scene;
   scene=key;
+  if($('magnifier').open)$('magnifier').close();
   const url=key==='gate'?location.pathname+location.search:'#'+key;
   if(historyMode==='push'&&prior!==key)history.pushState({},'',url);
   clearTimeout(timer);cleanup?.();cleanup=null;toggle(false);
@@ -89,12 +97,14 @@ function go(key,historyMode='push'){
   document.body.dataset.scene=key;
   $('menu').hidden=key==='gate';$('skip').hidden=!['gate','envelope'].includes(key);
   $('open').disabled=$('enter').disabled=false;
+  $('send').disabled=!!register.pending;
   for(const k of scenes)panel(k).hidden=k!==key;
   for(const btn of $('chapters').children){
     if(btn.dataset.go===key)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
   }
   $('stage').scrollTop=0;
   if(prior)panel(key).querySelector('h1,h2')?.focus({preventScroll:true});
+  if(key==='ticket')register.ticket(details);
   if(key==='clock')cleanup=mountClock($('clock'),record);
   if(playing&&['details','clock','ending'].includes(key))sound.play(key==='details'?'hall':key);
   return world.sceneChange(key);
@@ -114,6 +124,14 @@ $('open').onclick=()=>{
   document.body.classList.add('moving');world.burst();
   timer=setTimeout(()=>go('letter'),1730);
 };
+function saved(decision){
+  refreshNav();
+  if(scene!=='rsvp')return;
+  if(playing)sound.play('confirm');
+  world.burst();document.body.classList.add('stamping');
+  timer=setTimeout(()=>go(decision==='yes'?'ticket':'ending'),motion.matches?0:1150);
+}
+
 async function init(){
   const loading=$('load');
   let finished=0;
@@ -127,7 +145,7 @@ async function init(){
     loading.querySelector('progress').value=pct;
     loading.querySelector('output').textContent=pct+'%';
   })));
-  renderData();$('farewell').textContent='نلتقي بـ'+details.venue;
+  renderData();refreshNav();
   await go(location.hash.slice(1),'initial');
   loading.hidden=true;
   document.body.classList.add('ready');

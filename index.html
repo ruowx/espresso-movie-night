@@ -2,9 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://espresso-rsvp.dariwn2011el.workers.dev">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090b10">
   <meta name="description" content="دعوة لمشاهدة هاري بوتر في كافيه اكبسريسو">
@@ -13,17 +11,7 @@
   <link rel="preload" href="./n.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./ui.css">
   <script id="event-data" type="application/json">{"film":"هاري بوتر","venue":"كافيه اكبسريسو","date":"2026-12-25","startsAt":null,"mapUrl":null}</script>
-  <script type="module">
-    window.openService = function(key, replace) {
-      const path = key==='organizer' ? '/signin-with-chatgpt?return_to=%2Forganizer' : key==='ticket'||key==='rsvp' ? '/#'+key : null;
-      if (!path) return false;
-      const url = 'https://espresso-wizard-movie-night.earthyjam129.chatgpt.site'+path;
-      if (replace) location.replace(url);
-      else location.assign(url);
-      return true;
-    }
-    if(!openService(location.hash.slice(1),true)) import('./app.js');
-  </script>
+  <script type="module">if(location.hash==='#organizer')location.replace('./organizer.html');else import('./guest.js')</script>
 </head>
 <body data-scene="gate">
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -83,7 +71,7 @@
     <button data-go="gate">بوابة القلعة</button><button data-go="envelope">الظرف المختوم</button>
     <button data-go="letter">نص الدعوة</button><button data-go="details">تفاصيل العرض</button>
     <button data-go="clock">ساعة العرض</button><button data-go="rsvp">تأكيد الحضور</button>
-    <button data-go="ticket">تذكرتي</button><button data-go="ending">ختام الدعوة</button>
+    <button data-go="ticket" hidden>تذكرتي</button><button data-go="ending">ختام الدعوة</button>
   </nav>
 </header>
 <main id="stage">
@@ -132,15 +120,50 @@
     <div id="clock"></div>
     <button class="action" data-go="rsvp">تأكيد الحضور</button>
   </section>
+  <section id="rsvp" hidden aria-labelledby="rsvp-title">
+    <form class="sheet" method="post" id="register">
+      <h2 tabindex="-1" id="rsvp-title">تأكيد الحضور</h2>
+      <p>خبرنا إذا جاي حتى نرتّب القعدة.</p>
+      <label for="name">اسمك</label>
+      <input name="name" id="name" autocomplete="name" maxlength="100" required dir="auto">
+      <fieldset>
+        <legend>راح تحضر؟</legend>
+        <div class="choices">
+          <label><input type="radio" name="decision" value="yes" required> إي، حاضر</label>
+          <label><input type="radio" name="decision" value="no" required> أعتذر عن الحضور</label>
+        </div>
+      </fieldset>
+      <label for="note">ملاحظة <small>(اختياري)</small></label>
+      <textarea id="note" name="note" rows="2" maxlength="500" dir="auto"></textarea>
+      <button type="submit" id="send"><i></i><span>إرسال الرد</span></button>
+      <p id="feedback" role="status"></p>
+    </form>
+  </section>
+  <section id="ticket" hidden aria-labelledby="ticket-head">
+    <h2 tabindex="-1" class="gold" id="ticket-head">تم تأكيد حضورك</h2>
+    <p id="ticket-info" role="status"></p>
+    <img id="pass" hidden alt="" role="button" tabindex="0" aria-haspopup="dialog" aria-describedby="zoom-hint">
+    <span class="sr-only" id="zoom-hint">اضغط لتكبير التذكرة</span>
+    <div class="operations">
+      <button class="action" id="save">حفظ التذكرة</button>
+      <button class="action" id="share">مشاركة التذكرة</button>
+      <button class="action" id="retry" hidden>إعادة المحاولة</button>
+    </div>
+    <div class="next"><button class="link" data-go="rsvp">تعديل الرد</button><button class="link" data-go="ending">ختام الدعوة</button></div>
+  </section>
   <section id="ending" hidden aria-labelledby="end-head">
     <div>
       <h2 class="gold" id="end-head" tabindex="-1">يبدأ السحر بوصولك</h2>
       <p class="kicker"><svg><use href="#line"/></svg><span id="farewell"></span><svg><use href="#line"/></svg></p>
       <button class="link" data-go="gate">العودة إلى البوابة</button>
-      <button class="link" id="myreply" data-go="rsvp">تأكيد الحضور</button>
+      <button class="link" id="myreply" data-go="rsvp">تعديل الرد</button>
     </div>
   </section>
 </main>
+<dialog id="magnifier" aria-label="معاينة التذكرة بحجم أكبر">
+  <form method="dialog"><button class="link">إغلاق</button></form>
+  <div tabindex="0" aria-label="مرّر لمشاهدة التذكرة كاملة"><img alt=""></div>
+</dialog>
 <button id="skip" data-go="details">تخطّي المقدّمة<svg viewBox="0 0 22 22" aria-hidden="true"><path d="m17 5-6 6 6 6M10 5l-6 6 6 6"/></svg></button>
 <p role="status" id="alert" hidden></p>
 <noscript><style>#load,header,main,#skip{display:none!important}</style><p>ليلة هاري بوتر في كافيه اكبسريسو، ٢٥ كانون الأول ٢٠٢٦. الساعة تُحدد لاحقًا. شغّل JavaScript حتى تفتح الدعوة وتردّ على الحضور.</p></noscript>
