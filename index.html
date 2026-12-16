@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="دعوة لمشاهدة هاري بوتر في كافيه اكبسريسو">
+  <title>ليلة هاري بوتر | كافيه اكبسريسو</title>
+  <link rel="icon" href="./i.svg">
+  <link rel="preload" href="./n.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./ui.css">
+  <script id="event-data" type="application/json">{"film":"هاري بوتر","venue":"كافيه اكبسريسو","date":"2026-12-25","startsAt":null,"mapUrl":null}</script>
+  <script type="module">
+    window.openService = function(key, replace) {
+      const path = key==='organizer' ? '/signin-with-chatgpt?return_to=%2Forganizer' : key==='ticket'||key==='rsvp' ? '/#'+key : null;
+      if (!path) return false;
+      const url = 'https://espresso-wizard-movie-night.earthyjam129.chatgpt.site'+path;
+      if (replace) location.replace(url);
+      else location.assign(url);
+      return true;
+    }
+    if(!openService(location.hash.slice(1),true)) import('./app.js');
+  </script>
+</head>
+<body data-scene="gate">
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="foil" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="#ad6b27"/><stop offset=".39" stop-color="#fff4bc"/><stop offset=".68" stop-color="#dc9c43"/><stop offset="1" stop-color="#ffe3a7"/></linearGradient>
+    <path id="star" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="currentColor"/>
+    <symbol id="cup" viewBox="0 0 54 56">
+      <g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 28Q26 33 43 28Q42 45 25 46Q10 45 7 28ZM43 30C55 25 51 40 39 40M4 47Q24 54 45 47M18 51H31M20 25Q22 21 18 17Q15 13 19 9M27 26C34 19 19 15 28 4M34 23C37 20 33 18 34 15"/>
+        <path d="M12 34Q25 38 38 34M15 39L18 41" stroke-width="1"/>
+      </g>
+      <use href="#star" transform="translate(42 10) scale(.75)"/><use href="#star" transform="translate(9 21) scale(.48)"/>
+    </symbol>
+    <symbol id="wand" viewBox="0 0 32 32">
+      <path d="M4 26L19 12L20 13L6 28Q3 29 4 26ZM9 21L11 23" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <use href="#star" transform="translate(23 9) scale(.85)"/><use href="#star" transform="translate(13 6) scale(.45)"/><use href="#star" transform="translate(26 20) scale(.45)"/>
+    </symbol>
+    <g id="wing" stroke="url(#foil)" stroke-width="1.1" fill="none" stroke-linecap="round">
+      <path d="M99 51C79 19 55 35 10 9Q26 32 59 34M88 46C62 30 44 38 28 29Q39 42 64 43M85 51Q65 43 46 42Q58 53 76 53M93 56Q70 53 63 54Q76 61 91 60M102 62Q100 72 85 63"/>
+      <path d="M96 50Q81 37 47 32M70 32L28 18M79 48L54 43M82 53L70 51M10 9L2 2" stroke-width=".65"/>
+      <use href="#star" transform="translate(71 19) scale(.53)" stroke="none"/><circle cx="57" cy="13" r="1"/><circle cx="82" cy="30" r="1"/>
+    </g>
+    <symbol id="crest" viewBox="0 0 240 94">
+      <use href="#wing"/><use href="#wing" transform="translate(240 0) scale(-1 1)"/>
+      <g fill="none" stroke="url(#foil)">
+        <circle cx="120" cy="45" r="28"/><circle cx="120" cy="45" r="32" stroke-dasharray="1 4"/>
+        <path d="M120 1V20M120 70V87M88 45H80M152 45H160M100 65L95 70M140 65L145 70"/>
+      </g>
+      <path d="M122 25A20 20 0 1 0 140 50A17 17 0 0 1 122 25" fill="url(#foil)"/>
+      <use href="#star" transform="translate(127 39) scale(1.1)"/><use href="#star" transform="translate(120 10) scale(.63)"/><use href="#star" transform="translate(120 85) scale(.76)"/>
+    </symbol>
+    <symbol id="line" viewBox="0 0 120 16">
+      <path d="M0 8L93 7L105 8L93 9ZM84 8L94 4L104 8L94 12ZM108 8L113 4L118 8L113 12Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="load" aria-live="polite">
+  <div class="stardust" aria-hidden="true"></div>
+  <div class="spinner"><svg><use href="#crest"/></svg></div>
+  <p>شيءٌ من السحر بانتظارك…</p>
+  <progress value="0" max="100" aria-label="تحميل الدعوة"></progress><output dir="ltr">0%</output>
+</div>
+<div id="world" aria-hidden="true">
+  <div id="back"></div><div id="portal"></div><div class="mist"></div><div id="candles"></div>
+  <div class="shade"></div><canvas id="motes"></canvas><div class="flare"></div>
+</div>
+<header>
+  <button class="brand" data-go="gate" title="العودة إلى البوابة"><svg aria-hidden="true"><use href="#cup"/></svg><span data-venue>كافيه اكبسريسو</span></button>
+  <div class="tools">
+    <button class="round" id="sound" aria-pressed="false" aria-label="تشغيل الصوت" title="تشغيل الصوت">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 11H8L14 5V23L8 17H3Z"/><path class="off" d="M19 11L25 17M25 11L19 17"/><path class="on" d="M18 10Q22 14 18 18M21 6Q29 14 21 22"/></svg>
+    </button>
+    <button class="round" id="full" aria-label="ملء الشاشة" title="ملء الشاشة" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 11V5H11M17 5H23V11M23 17V23H17M11 23H5V17"/></svg></button>
+    <button class="round" id="menu" aria-label="مشاهد الدعوة" title="مشاهد الدعوة" aria-expanded="false" aria-controls="chapters" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8H24M8 14H24M4 20H24"/></svg></button>
+  </div>
+  <nav id="chapters" hidden aria-label="مشاهد الدعوة">
+    <button data-go="gate">بوابة القلعة</button><button data-go="envelope">الظرف المختوم</button>
+    <button data-go="letter">نص الدعوة</button><button data-go="details">تفاصيل العرض</button>
+    <button data-go="clock">ساعة العرض</button><button data-go="rsvp">تأكيد الحضور</button>
+    <button data-go="ticket">تذكرتي</button><button data-go="ending">ختام الدعوة</button>
+  </nav>
+</header>
+<main id="stage">
+  <section id="gate" aria-labelledby="title">
+    <div class="summons">
+      <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+      <p class="kicker"><svg aria-hidden="true"><use href="#line"/></svg>أنت مدعوّ إلى<svg aria-hidden="true"><use href="#line"/></svg></p>
+      <h1 id="title" class="gold" tabindex="-1">ليلة هاري بوتر</h1>
+      <button id="enter" class="action"><svg aria-hidden="true"><use href="#wand"/></svg>ادخل عالم السحر</button>
+    </div>
+  </section>
+  <section id="envelope" hidden aria-labelledby="env-head">
+    <h2 class="gold" id="env-head" tabindex="-1">دعوة لليلة سينمائية</h2>
+    <button id="open" aria-label="افتح الدعوة">
+      <span class="envelope" aria-hidden="true">
+        <span class="inside"></span><span class="slip"></span>
+        <span class="fold left"></span><span class="fold right"></span>
+        <span class="fold bottom"></span><span class="flap"><span></span></span>
+        <span class="wax"><i></i><i></i></span>
+      </span>
+      <span class="caption">اضغط على الختم لفتح الدعوة</span>
+    </button>
+  </section>
+  <section id="letter" hidden aria-labelledby="letter-head">
+    <article class="sheet letter">
+      <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+      <h2 id="letter-head" tabindex="-1">دعوة لليلة سينمائية</h2>
+      <p>يدعوك <strong data-venue></strong><br>لمشاهدة فيلم <strong data-film></strong></p>
+      <p><span data-date></span><br><span data-time></span></p>
+      <p>نشوف الفيلم سوا، والقهوة على مزاجك.</p>
+      <div class="signature"><svg aria-hidden="true"><use href="#cup"/></svg><span data-venue></span></div>
+    </article>
+    <button class="action" data-go="details">شوف تفاصيل العرض</button>
+  </section>
+  <section id="details" hidden aria-labelledby="film-title">
+    <div class="projection">
+      <p class="kicker"><svg><use href="#line"/></svg>تفاصيل العرض<svg><use href="#line"/></svg></p>
+      <h2 tabindex="-1" id="film-title" data-title>ليلة هاري بوتر</h2>
+      <p data-date></p><p data-time></p>
+      <p><strong data-venue></strong> <a id="map" target="_blank" rel="noopener noreferrer" hidden>افتح الخريطة</a></p>
+    </div>
+    <div class="hall-actions"><button class="action" data-go="clock">باقي على ليلة الفيلم</button><button class="link" data-go="rsvp">تأكيد الحضور</button></div>
+  </section>
+  <section id="timepiece" hidden aria-labelledby="clock-head">
+    <h2 class="gold" id="clock-head" tabindex="-1">باقي على ليلة الفيلم</h2>
+    <div id="clock"></div>
+    <button class="action" data-go="rsvp">تأكيد الحضور</button>
+  </section>
+  <section id="ending" hidden aria-labelledby="end-head">
+    <div>
+      <h2 class="gold" id="end-head" tabindex="-1">يبدأ السحر بوصولك</h2>
+      <p class="kicker"><svg><use href="#line"/></svg><span id="farewell"></span><svg><use href="#line"/></svg></p>
+      <button class="link" data-go="gate">العودة إلى البوابة</button>
+      <button class="link" id="myreply" data-go="rsvp">تأكيد الحضور</button>
+    </div>
+  </section>
+</main>
+<button id="skip" data-go="details">تخطّي المقدّمة<svg viewBox="0 0 22 22" aria-hidden="true"><path d="m17 5-6 6 6 6M10 5l-6 6 6 6"/></svg></button>
+<p role="status" id="alert" hidden></p>
+<noscript><style>#load,header,main,#skip{display:none!important}</style><p>ليلة هاري بوتر في كافيه اكبسريسو، ٢٥ كانون الأول ٢٠٢٦. الساعة تُحدد لاحقًا. شغّل JavaScript حتى تفتح الدعوة وتردّ على الحضور.</p></noscript>
+</body>
+</html>
